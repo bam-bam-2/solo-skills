@@ -1,0 +1,15 @@
+{
+  "url": "https://example.com",
+  "size": "9:16",
+  "title": "example.com",
+  "background": "#101218",
+  "accent": "#ffd84d",
+  "hide": [".cookie-banner", "#ads"],
+  "scenes": [
+    { "caption": "캡처 올리기 전에\n*이름부터* 가리세요", "steps": [{ "wait": 1.8 }] },
+    { "caption": "그림을 넣고", "steps": [{ "upload": "sample.png" }, { "wait": 0.8 }] },
+    { "caption": "가릴 곳을 *드래그*", "steps": [{ "drag": [["#canvas", 0.2, 0.3], ["#canvas", 0.6, 0.38]] }] },
+    { "caption": "바로 복사", "steps": [{ "click": "text=복사" }] }
+  ],
+  "end": { "name": "서비스 이름", "line": "한 줄 설명", "points": ["가입 없이", "무료"], "url": "example.com" }
+}

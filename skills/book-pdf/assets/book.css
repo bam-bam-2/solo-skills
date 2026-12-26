@@ -1,0 +1,62 @@
+/* 책 조판 기본값. 신국판(152x225mm) 한글 본문 기준이다.
+   바꾸고 싶은 값만 my.css 에 다시 적고 build_book.py --css my.css 로 덧씌운다. */
+
+@page {
+  size: 152mm 225mm;
+  margin: 22mm 21mm 24mm;
+  @bottom-center { content: counter(page); font: 8pt "Nanum Myeongjo", "Noto Serif KR", serif; color: #555; }
+  @top-center { content: string(chapter, first-except); font: 7.5pt "Nanum Myeongjo", "Noto Serif KR", serif; color: #777; }
+}
+@page front { @bottom-center { content: none } @top-center { content: none } }
+@page cover { margin: 0; background: #1f2a44; @bottom-center { content: none } @top-center { content: none } }
+
+html {
+  font: 10.5pt/1.8 "Nanum Myeongjo", "Noto Serif KR", "AppleMyungjo", serif; color: #1a1a1a;
+  text-autospace: no-autospace;   /* 켜 두면 "1부"가 "1 부"처럼 벌어진다 */
+}
+body { margin: 0; }
+
+/* 본문은 글자 단위로 줄을 바꿔야 양끝을 맞춰도 띄어쓰기가 벌어지지 않는다. 제목과 그림 설명은 낱말 단위. */
+p { margin: 0; text-align: justify; word-break: normal; text-indent: 1em; orphans: 2; widows: 2; }
+h1 + p, h2 + p, h3 + p, blockquote p, li p, .front p, figure + p, table + p { text-indent: 0; }
+h1, h2, h3, figcaption, th, td, .toc a, .cover, .title-page { word-break: keep-all; }
+
+.cover { page: cover; width: 152mm; height: 225mm; box-sizing: border-box; position: relative; overflow: hidden; break-after: page; }
+.cover img { display: block; width: 152mm; height: 225mm; object-fit: cover; }
+.cover.plain { background: #1f2a44; color: #fff; padding: 46mm 18mm 0; }
+.cover.plain .t { font-size: 30pt; line-height: 1.35; font-weight: 800; }
+.cover.plain .s { margin-top: 8mm; font-size: 12pt; line-height: 1.6; }
+.cover.plain .a { position: absolute; left: 18mm; bottom: 20mm; font-size: 11pt; }
+
+.front { page: front; break-after: page; }
+.title-page { padding-top: 50mm; text-align: center; }
+.title-page .t { font-size: 20pt; font-weight: 800; line-height: 1.4; }
+.title-page .s { margin-top: 5mm; font-size: 10.5pt; }
+.title-page .a { margin-top: 40mm; font-size: 10.5pt; }
+
+.toc h2 { font-size: 14pt; margin: 0 0 10mm; }
+.toc a { display: block; color: inherit; text-decoration: none; line-height: 2; }
+.toc a.sub { padding-left: 1.2em; font-size: 9pt; color: #444; line-height: 1.85; }
+.toc a.part { margin-top: 1em; font-weight: 800; }
+.toc a::after { content: leader(dotted) target-counter(attr(href), page); }
+
+/* 장 제목에만 따로 page 이름을 붙이면 제목과 본문이 다른 쪽으로 갈라진다. 머리글은 first-except 로 숨긴다. */
+h1 { string-set: chapter content(text); break-before: page; margin: 24mm 0 14mm; font-size: 18pt; line-height: 1.4; font-weight: 800; break-after: avoid; }
+h1.part { margin-top: 70mm; text-align: center; font-size: 20pt; break-after: page; }
+h2 { margin: 9mm 0 4mm; font-size: 12.5pt; line-height: 1.5; font-weight: 800; break-after: avoid; }
+h3 { margin: 6mm 0 2.5mm; font-size: 10.5pt; font-weight: 800; break-after: avoid; }
+
+blockquote { margin: 5mm 0; padding-left: 5mm; border-left: 0.6mm solid #b9a26a; color: #333; }
+ul, ol { margin: 4mm 0; padding-left: 6mm; }
+table { width: 100%; margin: 5mm 0; border-collapse: collapse; font-size: 8.8pt; line-height: 1.6; }
+th, td { padding: 1.6mm 2mm; border-bottom: 0.2mm solid #bbb; text-align: left; vertical-align: top; }
+th { border-top: 0.4mm solid #333; border-bottom: 0.3mm solid #333; }
+pre { margin: 5mm 0; padding: 3mm 4mm; background: #f4f2ec; font: 8pt/1.6 Menlo, "D2Coding", monospace; white-space: pre-wrap; }
+figure { margin: 6mm 0; text-align: center; }
+figure img, p img { max-width: 100%; max-height: 120mm; }
+figcaption { margin-top: 2mm; font-size: 8pt; color: #555; }
+blockquote, table, pre, figure { break-inside: avoid; }
+
+.colophon { page: front; break-before: page; padding-top: 110mm; font-size: 8.5pt; line-height: 1.8; }
+.colophon p { text-indent: 0; text-align: left; }
+.colophon .t { font-size: 11pt; font-weight: 800; margin-bottom: 4mm; }

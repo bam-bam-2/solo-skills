@@ -1,0 +1,28 @@
+{
+  "name": "bam-bam-2",
+  "owner": {
+    "name": "안태현 (밤밤)",
+    "url": "https://github.com/bam-bam-2"
+  },
+  "plugins": [
+    {
+      "name": "solo-skills",
+      "source": "./",
+      "description": "혼자 일하는 사람이 AI 에이전트에게 맡길 수 있는 일 32가지. 글, 책, 영상, 회의록, 메시지, 행사, 봇까지 한국에서 쓰는 도구에 맞춘 스킬 모음",
+      "version": "2.0.0",
+      "author": {
+        "name": "안태현 (밤밤)",
+        "url": "https://get100.co.kr"
+      },
+      "homepage": "https://github.com/bam-bam-2/solo-skills",
+      "license": "MIT",
+      "keywords": [
+        "productivity",
+        "automation",
+        "solopreneur",
+        "korean",
+        "agent-skills"
+      ]
+    }
+  ]
+}

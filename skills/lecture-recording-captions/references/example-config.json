@@ -1,0 +1,38 @@
+{
+  "_설명": "전부 넣는 설정. 45분 발표와 30분 질의응답을 가정했다.",
+  "work_dir": ".",
+  "ffmpeg": "/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg",
+  "audio": "audio.m4a",
+  "segments": "segs_final.json",
+  "output": "완성본.mp4",
+  "colors": {"highlight": "#7B2FFF", "text": "#FFFFFF", "bar": "#FFD400", "on_bar": "#111111", "background": "#101014"},
+  "subtitle": {"font": "Apple SD Gothic Neo", "size": 64, "size_phase2": 60, "max_chars": 24, "max_span": 4.2, "gap": 0.9},
+  "card_font": "Apple SD Gothic Neo",
+  "phase1": {
+    "start": 0,
+    "end": 2700,
+    "base": "base.mp4",
+    "face": {"path": "face.mp4", "valid_from": 40},
+    "freeze": {"image": "last_slide.png", "from": 2670},
+    "runs": [[0, 180, 1], [180, 960, 2], [960, 1800, 3], [1800, 2700, 4]],
+    "titles": {
+      "2": ["START", "한 주 동안 되풀이한 일을 적어 보세요"],
+      "3": ["CHOICE", "버릴 일과 맡길 일을 나누는 기준"],
+      "4": ["CHECK", "맡긴 다음에는 결과를 확인합니다"]
+    },
+    "zoom": {"2": [15, 12, 1.5, 0.0, 0.3], "3": [20, 12, 1.5, 1.0, 0.5]},
+    "illustrations": {"3": [60, 12, "card.png"]}
+  },
+  "phase2": {
+    "start": 2700,
+    "end": 4500,
+    "cam": "webcam.mp4",
+    "cam_until": 4480,
+    "tail": {"path": "webcam2.mp4", "trim_from": 5},
+    "cover": {"image": "last_slide.png", "until": 2760},
+    "card_at": 62,
+    "title": ["Q AND A", "질의응답"],
+    "tag": "질의응답"
+  },
+  "endcard": {"duration": 10, "lines": ["혼자 일하는 법", "OO 온라인 강의  2027.01.05", "자막 애플 산돌고딕 네오"]}
+}

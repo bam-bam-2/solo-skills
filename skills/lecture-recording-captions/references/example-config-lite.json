@@ -1,0 +1,11 @@
+{
+  "_설명": "자막과 끝 화면만 넣는 설정. 화면이 계속 바뀌는 녹화에 쓴다.",
+  "work_dir": ".",
+  "ffmpeg": "/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg",
+  "audio": "audio.m4a",
+  "segments": "segs_final.json",
+  "output": "완성본.mp4",
+  "subtitle": {"font": "Apple SD Gothic Neo", "size": 58},
+  "phase1": {"start": 0, "end": 5400, "base": "base.mp4", "runs": [[0, 5400, 1]]},
+  "endcard": {"duration": 8, "lines": ["혼자 일하는 법", "OO 온라인 강의  2027.01.05"]}
+}
